@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Разработка ботов-аналитиков для бизнеса под ключ</title>
+<meta name="claude:search" content="Лендинг сервиса Bizy_AI: разработка ботов-аналитиков для бизнеса. Страница рассказывает, какие метрики анализируют боты, с какими системами интегрируются, как проходит работа, и содержит частые вопросы и форму заявки. Светлый сине-серый дизайн с пазлами и падающими деталями в шапке.">
 <meta name="description" content="Боты-аналитики под вашу задачу: собирают данные из CRM, ERP, рекламы и склада и присылают готовые инсайты в мессенджер.">
 <style>
 :root {
@@ -26,12 +27,22 @@ a{color:inherit;text-decoration:none}
 .w{max-width:1080px;margin:0 auto;padding:0 20px}
 header{position:sticky;top:0;z-index:5;background:rgba(238,240,246,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 header .w{display:flex;align-items:center;justify-content:space-between;height:60px}
+header{overflow:hidden}
+header .w{position:relative;z-index:1}
+.fall{position:absolute;inset:0;pointer-events:none}
+.fp{position:absolute;top:-30px;fill:var(--surf);opacity:0;filter:drop-shadow(1px 2px 2px rgba(42,50,84,.3));animation:fall 7s linear infinite}
+@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.9}80%{opacity:.9}100%{transform:translateY(105px) rotate(260deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.fp{animation:none}}
 .logo{font-weight:800;font-size:18px;letter-spacing:-.3px}
 .logo b{color:#3A4B8A}
 nav{display:flex;gap:22px;font-size:14px;color:var(--mut)}
 @media(max-width:760px){nav{display:none}}
 .btn{display:inline-block;background:linear-gradient(135deg,#2E385D,#3A4B8A);color:var(--on);padding:12px 22px;border-radius:12px;font-weight:600;border:0;font-size:15px;cursor:pointer}
 .btn.o{background:rgba(255,255,255,.78);color:var(--acc);border:1px solid #B8C0D9}
+.cta .btn{position:relative;isolation:isolate;background:rgba(255,255,255,.78);color:var(--acc);border:1px solid #B8C0D9;transition:transform .4s ease,color .4s ease,border-color .4s ease}
+.cta .btn::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,#2E385D,#3A4B8A);opacity:0;transition:opacity .4s ease;z-index:-1}
+.cta .btn:hover{color:#fff;border-color:transparent;transform:scale(1.05)}
+.cta .btn:hover::before{opacity:1}
 .hero>*{min-width:0}
 .c:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(42,50,84,.14);border-color:#4B507A}
 .hw{background:radial-gradient(ellipse at 82% 18%,rgba(58,75,138,.18),transparent 38%)}
@@ -45,7 +56,9 @@ nav{display:flex;gap:22px;font-size:14px;color:var(--mut)}
 h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:0 0 16px;letter-spacing:-1px}
 h1 span{color:var(--tx)}
 .lead{color:var(--mut);font-size:18px;margin:0 0 28px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
+.cta{display:flex;gap:12px;flex-wrap:nowrap}
+.cta .btn{padding:12px 14px;white-space:nowrap}
+@media(min-width:480px){.cta .btn{padding:12px 22px}}
 .chat{background:linear-gradient(145deg,#FFFFFF 35%,#ECEFF7);border:1px solid #C6CCE0;border-radius:20px;padding:16px;box-shadow:0 20px 50px rgba(42,50,84,.12)}
 .h{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line);font-weight:600;font-size:14px}
 .dot{width:32px;height:32px;flex:none;border-radius:50%;background:url("photo/avatar.png") center/177% no-repeat;box-shadow:0 4px 12px rgba(58,75,138,.28)}
@@ -69,7 +82,8 @@ section.alt .c{background:linear-gradient(145deg,#F6F7FB,#E8ECF5);border-color:#
 .steps{counter-reset:s;display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
 @media(max-width:700px){.steps{grid-template-columns:1fr}}
 .steps>div{display:flex}
-.st{flex:1;display:flex;gap:16px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.st{flex:1;display:flex;gap:16px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--bg);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.st:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(42,50,84,.14);border-color:#4B507A}
 .st:before{counter-increment:s;content:counter(s);flex:none;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2E385D,#3A4B8A);color:var(--on);display:grid;place-items:center;font-weight:700}
 .st h3{margin:0 0 4px;font-size:16px}.st p{margin:0;color:var(--mut);font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
@@ -81,6 +95,19 @@ details p{margin:10px 0 0;color:var(--mut)}
 .form label{font-size:14px;color:var(--mut);display:grid;gap:6px}
 .form textarea{resize:none;overflow:hidden;min-height:96px;display:block}
 .form input,.form textarea{font:inherit;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--tx);width:100%}
+.q{border:0;margin:0;padding:0;min-width:0}
+.q legend{font-size:14px;color:var(--mut);padding:0;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.form .opts label{display:block;position:relative;cursor:pointer;gap:0}
+.form .opts input{position:absolute;opacity:0;width:0;height:0;padding:0;border:0}
+.opts span{display:block;padding:9px 16px;border:1px solid #B8C0D9;border-radius:99px;background:linear-gradient(135deg,#FFFFFF,#ECEFF7);font-size:14px;color:#2E385D;transition:background .2s ease,color .2s ease}
+.opts input:checked+span{background:linear-gradient(135deg,#2E385D,#3A4B8A);color:#fff;border-color:transparent}
+.opts input:focus-visible+span{outline:2px solid #3A4B8A;outline-offset:2px}
+.oth{display:none;margin-top:10px}
+.oth.on{display:block;animation:qin .4s ease}
+.q.sec{display:none}
+.q.sec.on{display:block;animation:qin .4s ease}
+@keyframes qin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .modal{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,15,15,.6);opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s}
 .modal.on{opacity:1;visibility:visible;transition:opacity .4s ease}
 .modal.on .box{transform:none}
@@ -92,7 +119,8 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </style>
 </head>
 <body>
-<header><div class="w">
+
+<header><div class="fall" id="fall" aria-hidden="true"></div><div class="w">
 <a class="logo" href="#top">Bizy<b>_AI</b></a>
 <nav><a href="#tasks">Что умеют боты</a><a href="#how">Как работаем</a><a href="#faq">Вопросы</a></nav>
 <a class="btn" href="#contact">Оставить заявку</a>
@@ -131,8 +159,8 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <div class="m b">Остатки по 3 позициям закончатся через 5 дней. Сформировать заявку на закупку?</div>
 </div>
 </div>
-
 </div>
+
 <section class="alt" id="tasks"><div class="w">
 <h2>Что анализируют наши боты</h2>
 <p class="sub">Ключевые метрики бизнеса — в одном диалоге, в реальном времени.</p>
@@ -186,6 +214,8 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <form class="form" id="f">
 <label>Имя<input name="n" required autocomplete="name"></label>
 <label>Телефон или e-mail<input name="c" required></label>
+<fieldset class="q"><legend>Где будет базироваться бот?</legend><div class="opts"><label><input type="radio" name="p" value="Сайт" required><span>Сайт</span></label><label><input type="radio" name="p" value="Приложение"><span>Приложение</span></label><label><input type="radio" name="p" value="Чат-бот"><span>Чат-бот</span></label></div></fieldset>
+<fieldset class="q sec" id="mq"><legend>В каком мессенджере?</legend><div class="opts"><label><input type="radio" name="ms" value="Telegram"><span>Telegram</span></label><label><input type="radio" name="ms" value="WhatsApp"><span>WhatsApp</span></label><label><input type="radio" name="ms" value="ВКонтакте"><span>ВКонтакте</span></label><label><input type="radio" name="ms" value="Другой"><span>Другой</span></label></div><input type="text" id="ot" class="oth" name="other" placeholder="Укажите мессенджер" autocomplete="off"></fieldset>
 <label>Что хотите автоматизировать<textarea name="t" id="t" rows="3" placeholder="Опишите вашу задачу…"></textarea></label>
 <button class="btn" type="submit">Получить предложение</button>
 <div class="modal" id="m"><div class="box"><h3>Спасибо за заявку!</h3><p>Мы свяжемся с вами в ближайшее время.</p><button class="btn" type="button" id="mc">Закрыть</button></div></div>
@@ -200,12 +230,26 @@ var ta=document.getElementById('t');
 function grow(){ta.style.height='auto';ta.style.height=ta.scrollHeight+2+'px';}
 ta.addEventListener('input',grow);
 var m=document.getElementById('m');
+var mq=document.getElementById('mq');
+var ot=document.getElementById('ot');
+function syncOt(){var on=mq.querySelector('input[value="Другой"]').checked;ot.classList.toggle('on',on);ot.required=on;if(!on)ot.value='';else ot.focus();}
+document.querySelectorAll('input[name=ms]').forEach(function(r){r.addEventListener('change',syncOt);});
+document.querySelectorAll('input[name=p]').forEach(function(r){r.addEventListener('change',function(){var on=r.value==='Чат-бот'&&r.checked;mq.classList.toggle('on',on);mq.querySelectorAll('input[type=radio]').forEach(function(i){i.required=on;if(!on)i.checked=false;});syncOt();});});
 function closeM(){m.classList.remove('on');}
 document.querySelectorAll('details').forEach(function(d){d.addEventListener('click',function(e){if(!e.target.closest('summary'))d.open=false;});});
-document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();m.classList.add('on');this.reset();grow();});
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();m.classList.add('on');this.reset();grow();mq.classList.remove('on');mq.querySelectorAll('input[type=radio]').forEach(function(i){i.required=false;});syncOt();});
 document.getElementById('mc').addEventListener('click',closeM);
 m.addEventListener('click',function(e){if(e.target===m)closeM();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeM();});
+var fl=document.getElementById('fall');
+for(var i=0;i<10;i++){
+  var s=document.createElementNS('http://www.w3.org/2000/svg','svg'),z=16+Math.random()*10;
+  s.setAttribute('class','fp');
+  s.setAttribute('viewBox','-20 -20 140 140');
+  s.innerHTML='<use href="#pc"/>';
+  s.style.cssText='left:'+(4+i*9.5)+'%;width:'+z+'px;height:'+z+'px;animation-duration:'+(6+Math.random()*4)+'s;animation-delay:-'+(Math.random()*8)+'s';
+  fl.appendChild(s);
+}
 </script>
 </body>
 </html>
