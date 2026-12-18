@@ -99,6 +99,18 @@ section{padding:48px 0}
 .g,.steps{grid-template-columns:1fr;gap:24px;margin-top:28px}
 .st{display:flex;gap:16px}
 }
+.hw{position:relative;isolation:isolate;background:#f8faff;overflow:hidden}
+.puzzle-field{position:absolute;z-index:-1;pointer-events:none;left:max(-56px,calc(50% - 760px));top:50%;transform:translateY(-50%);width:760px;color:#dae6fb;fill:currentColor;stroke:#cad8f3;stroke-width:1;opacity:.72}
+.piece{width:.92em;height:.92em;vertical-align:-.04em;margin-right:.32em;fill:var(--blue)}
+section:nth-of-type(even) .piece{transform:rotate(90deg)}
+section:nth-of-type(3n) .piece{transform:rotate(180deg)}
+.chat{border:1px solid var(--line)}
+@media(max-width:900px){
+  .puzzle-field{top:-28px;left:-48px;transform:none;width:110%;min-width:480px}
+}
+@media(max-width:600px){
+  .piece{display:block;margin:0 0 12px;width:28px;height:28px}
+}
 </style>
 </head>
 <body>
@@ -111,6 +123,23 @@ section{padding:48px 0}
 
 <main id="top">
 <div class="hw">
+<svg class="puzzle-field" viewBox="0 0 760 640" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="piece" d="M5 0H39C49 0 32 -22 50 -22S51 0 61 0H95Q100 0 100 5V39C100 49 122 32 122 50S100 51 100 61V95Q100 100 95 100H61C51 100 68 78 50 78S49 100 39 100H5Q0 100 0 95V61C0 51 22 68 22 50S0 49 0 39V5Q0 0 5 0Z"/>
+  </defs>
+  <g transform="translate(24 42) rotate(-12 100 100) scale(1.38)">
+    <use href="#piece" opacity=".85"/>
+    <use href="#piece" x="100" opacity=".48"/>
+    <use href="#piece" y="100" opacity=".56"/>
+    <use href="#piece" x="100" y="100" opacity=".24"/>
+    <use href="#piece" x="200" y="100" opacity=".18"/>
+    <use href="#piece" y="200" opacity=".36"/>
+    <use href="#piece" x="100" y="200" opacity=".16"/>
+  </g>
+  <use href="#piece" transform="translate(408 58) rotate(16)" opacity=".58"/>
+  <use href="#piece" transform="translate(34 524) rotate(12) scale(1.24)" opacity=".74"/>
+  <use href="#piece" transform="translate(512 536) rotate(-18)" opacity=".48"/>
+</svg>
 
 <div class="w hero">
 <div>
@@ -131,7 +160,7 @@ section{padding:48px 0}
 </div>
 
 <section class="alt" id="tasks"><div class="w">
-<h2>Что анализируют наши боты</h2>
+<h2><svg class="piece" viewBox="-4 -26 130 130" aria-hidden="true"><use href="#piece"/></svg>Что анализируют наши боты</h2>
 <p class="sub">Ключевые метрики бизнеса — в одном диалоге, в реальном времени.</p>
 <div class="g">
 <div class="c"><h3>Продажи</h3><p>Динамика выручки, воронка, средний чек, эффективность менеджеров и аномалии.</p></div>
@@ -143,13 +172,13 @@ section{padding:48px 0}
 </div></div></section>
 
 <section><div class="w">
-<h2>Интегрируемся с вашими системами</h2>
+<h2><svg class="piece" viewBox="-4 -26 130 130" aria-hidden="true"><use href="#piece"/></svg>Интегрируемся с вашими системами</h2>
 <p class="sub">Данные подтягиваются автоматически — без ручных выгрузок и таблиц.</p>
 <div class="chips"><span>CRM</span><span>ERP</span><span>BI-системы</span><span>Базы данных</span><span>Рекламные кабинеты</span><span>Мессенджеры</span><span>Внутренние API</span></div>
 </div></section>
 
 <section class="alt" id="how"><div class="w">
-<h2>Как мы работаем</h2>
+<h2><svg class="piece" viewBox="-4 -26 130 130" aria-hidden="true"><use href="#piece"/></svg>Как мы работаем</h2>
 <p class="sub">Один контактный человек и понятные этапы от идеи до запуска.</p>
 <div class="steps">
 <div><div class="st"><div><h3>Разбор задачи</h3><p>Выясняем, какие решения вы принимаете и какие данные для них нужны.</p></div></div></div>
@@ -161,7 +190,7 @@ section{padding:48px 0}
 </div></div></section>
 
 <section><div class="w">
-<h2>Для кого</h2>
+<h2><svg class="piece" viewBox="-4 -26 130 130" aria-hidden="true"><use href="#piece"/></svg>Для кого</h2>
 <p class="sub">Работаем с компаниями любого масштаба — от стартапов до крупных корпораций. Подходит ритейлу, e-commerce, B2B, сервисным компаниям, маркетинговым и операционным командам.</p>
 <div class="g">
 <div class="c"><h3>Стартапам</h3><p>Быстрая картина по ключевым метрикам без найма отдельного аналитика.</p></div>
@@ -170,7 +199,7 @@ section{padding:48px 0}
 </div></div></section>
 
 <section class="alt" id="faq"><div class="w">
-<h2>Частые вопросы</h2>
+<h2><svg class="piece" viewBox="-4 -26 130 130" aria-hidden="true"><use href="#piece"/></svg>Частые вопросы</h2>
 <details><summary>Чем это отличается от готового BI-дашборда?</summary><p>Бот не просто показывает цифры, а анализирует их, выделяет отклонения и формулирует рекомендации. Отвечает в мессенджере на вопросы обычным языком.</p></details>
 <details><summary>Вы используете шаблонные решения?</summary><p>Нет. Каждый бот проектируется под конкретную бизнес-задачу и ваши источники данных.</p></details>
 <details><summary>С какими системами можно интегрироваться?</summary><p>CRM, ERP, BI, базы данных, рекламные сервисы и мессенджеры. Если у вас внутренняя система, подключимся через API.</p></details>
@@ -178,7 +207,7 @@ section{padding:48px 0}
 </div></section>
 
 <section id="contact"><div class="w">
-<h2>Расскажите о задаче</h2>
+<h2><svg class="piece" viewBox="-4 -26 130 130" aria-hidden="true"><use href="#piece"/></svg>Расскажите о задаче</h2>
 <p class="sub">Опишите, какие данные хотите анализировать, — вернёмся с предложением.</p>
 <form class="form" id="f">
 <label>Имя<input name="n" required autocomplete="name"></label>
