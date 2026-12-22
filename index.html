@@ -210,7 +210,7 @@ section:nth-of-type(3n) .piece{transform:rotate(180deg)}
 <h2><svg class="piece" viewBox="-4 -26 130 130" aria-hidden="true"><use href="#piece"/></svg>Расскажите о задаче</h2>
 <p class="sub">Опишите, какие данные хотите анализировать, — вернёмся с предложением.</p>
 <form class="form" id="f" method="post">
-<input hidden tabindex="-1" autocomplete="off" name="website">
+<input hidden style="display:none" tabindex="-1" autocomplete="off" name="website">
 <label>Имя<input name="n" maxlength="100" required autocomplete="name"></label>
 <label>Телефон или e-mail<input name="c" maxlength="150" required></label>
 <fieldset class="q"><legend>Где будет работать бот?</legend><div class="opts"><label><input type="radio" name="p" value="Сайт" required><span>Сайт</span></label><label><input type="radio" name="p" value="Приложение"><span>Приложение</span></label><label><input type="radio" name="p" value="Чат-бот"><span>Чат-бот</span></label></div></fieldset>
