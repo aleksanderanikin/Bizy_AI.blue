@@ -209,19 +209,22 @@ section:nth-of-type(3n) .piece{transform:rotate(180deg)}
 <section id="contact"><div class="w">
 <h2><svg class="piece" viewBox="-4 -26 130 130" aria-hidden="true"><use href="#piece"/></svg>Расскажите о задаче</h2>
 <p class="sub">Опишите, какие данные хотите анализировать, — вернёмся с предложением.</p>
-<form class="form" id="f">
-<label>Имя<input name="n" required autocomplete="name"></label>
-<label>Телефон или e-mail<input name="c" required></label>
+<form class="form" id="f" method="post">
+<input hidden tabindex="-1" autocomplete="off" name="website">
+<label>Имя<input name="n" maxlength="100" required autocomplete="name"></label>
+<label>Телефон или e-mail<input name="c" maxlength="150" required></label>
 <fieldset class="q"><legend>Где будет работать бот?</legend><div class="opts"><label><input type="radio" name="p" value="Сайт" required><span>Сайт</span></label><label><input type="radio" name="p" value="Приложение"><span>Приложение</span></label><label><input type="radio" name="p" value="Чат-бот"><span>Чат-бот</span></label></div></fieldset>
-<fieldset class="q sec" id="mq"><legend>В каком мессенджере?</legend><div class="opts"><label><input type="radio" name="ms" value="Telegram"><span>Telegram</span></label><label><input type="radio" name="ms" value="WhatsApp"><span>WhatsApp</span></label><label><input type="radio" name="ms" value="ВКонтакте"><span>ВКонтакте</span></label><label><input type="radio" name="ms" value="Другой"><span>Другой</span></label></div><input type="text" id="ot" class="oth" name="other" placeholder="Укажите мессенджер" autocomplete="off"></fieldset>
-<label>Что хотите автоматизировать<textarea name="t" id="t" rows="3" placeholder="Опишите вашу задачу…"></textarea></label>
+<fieldset class="q sec" id="mq"><legend>В каком мессенджере?</legend><div class="opts"><label><input type="radio" name="ms" value="Telegram"><span>Telegram</span></label><label><input type="radio" name="ms" value="WhatsApp"><span>WhatsApp</span></label><label><input type="radio" name="ms" value="ВКонтакте"><span>ВКонтакте</span></label><label><input type="radio" name="ms" value="Другой"><span>Другой</span></label></div><input type="text" id="ot" class="oth" name="other" maxlength="100" placeholder="Укажите мессенджер" autocomplete="off"></fieldset>
+<label>Что хотите автоматизировать<textarea name="t" maxlength="1500" id="t" rows="3" placeholder="Опишите вашу задачу…"></textarea></label>
+<small>При отправке заявки ваши данные будут переданы команде Bizy_AI через Telegram.</small>
+<p role="alert" id="error" hidden></p>
 <button class="btn" type="submit">Получить предложение</button>
 <div class="modal" id="m"><div class="box"><h3>Спасибо за заявку</h3><p>Мы свяжемся с вами в ближайшее время.</p><button class="btn" type="button" id="mc">Закрыть</button></div></div>
 </form>
 </div></section>
 </main>
 
-<footer><div class="w"><span>© 2026 Bizy_AI. Боты-аналитики для бизнеса.</span><span>hello@example.com</span></div></footer>
+<footer><div class="w"><span>© 2026 Bizy_AI. Боты-аналитики для бизнеса.</span></div></footer>
 
 <script>
 var ta=document.getElementById('t');
@@ -235,7 +238,40 @@ document.querySelectorAll('input[name=ms]').forEach(function(r){r.addEventListen
 document.querySelectorAll('input[name=p]').forEach(function(r){r.addEventListener('change',function(){var on=r.value==='Чат-бот'&&r.checked;mq.classList.toggle('on',on);mq.querySelectorAll('input[type=radio]').forEach(function(i){i.required=on;if(!on)i.checked=false;});syncOt();});});
 function closeM(){m.classList.remove('on');}
 document.querySelectorAll('details').forEach(function(d){d.addEventListener('click',function(e){if(!e.target.closest('summary'))d.open=false;});});
-document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();m.classList.add('on');this.reset();grow();mq.classList.remove('on');mq.querySelectorAll('input[type=radio]').forEach(function(i){i.required=false;});syncOt();});
+document.getElementById('f').addEventListener('submit',async function(e){
+  e.preventDefault();
+  const button=this.querySelector('[type=submit]');
+  const error=document.getElementById('error');
+  if(button.disabled) return;
+  error.hidden=true;
+  const data=Object.fromEntries(new FormData(this));
+  button.disabled=true;
+  button.textContent='Отправляем…';
+  try {
+    const response=await fetch('https://bizy-ai-leads-3bfca2c.bizy-ai.workers.dev/lead',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(data),signal:AbortSignal.timeout(15000)
+    });
+    if(!response.ok || (await response.json()).ok!==true){
+      error.textContent=response.status===400 ? 'Проверьте имя, телефон или адрес электронной почты и остальные поля.' :
+        response.status===429 ? 'Слишком много попыток. Попробуйте через минуту.' :
+        'Сейчас приём заявок недоступен. Попробуйте позже.';
+      error.hidden=false;
+      return;
+    }
+    m.classList.add('on');
+    document.getElementById('mc').focus();
+    this.reset();grow();mq.classList.remove('on');
+    mq.querySelectorAll('input[type=radio]').forEach(i=>i.required=false);
+    syncOt();
+  } catch {
+    error.textContent='Не удалось подтвердить отправку. Проверьте соединение и попробуйте позже.';
+    error.hidden=false;
+  } finally {
+    button.disabled=false;
+    button.textContent='Получить предложение';
+  }
+});
 document.getElementById('mc').addEventListener('click',closeM);
 m.addEventListener('click',function(e){if(e.target===m)closeM();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeM();});
